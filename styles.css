@@ -1255,11 +1255,11 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 8px;
+  padding: 9px 10px;
   border-radius: 8px;
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--twb-border);
+  border-bottom: 1px solid color-mix(in srgb, var(--twb-border) 50%, transparent);
   transition: background-color var(--twb-dur-fast) var(--twb-ease);
 }
 
@@ -1268,17 +1268,19 @@
 }
 
 .twb-task-row:hover {
-  background: var(--twb-surface-2);
+  background: color-mix(in srgb, var(--twb-surface-2) 72%, transparent);
 }
 
 .twb-task-row.is-done {
-  opacity: 0.6;
+  opacity: 0.56;
 }
 
 .twb-task-row.is-focusing {
   background: var(--twb-accent-soft);
-  border-left: 3px solid var(--twb-accent);
-  padding-left: 9px;
+  border: 1px solid color-mix(in srgb, var(--twb-accent) 30%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--twb-accent) 30%, transparent);
+  border-radius: 8px;
+  padding: 8px 9px;
 }
 
 .twb-task-row.is-focusing:hover {
@@ -1368,69 +1370,68 @@
   font-size: 11px;
   line-height: 1.35;
   background: var(--twb-surface-2);
-  border: 1px solid var(--twb-border);
+  border: 1px solid transparent;
   color: var(--twb-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.twb-priority-glyph {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  line-height: 1;
 }
 
 .twb-badge.is-overdue {
   color: var(--twb-danger-text);
   background: var(--twb-danger-soft);
-  border-color: color-mix(in srgb, var(--twb-danger) 35%, transparent);
 }
 
 .twb-badge.is-time {
   color: var(--twb-accent-text);
   background: var(--twb-accent-soft);
-  border-color: color-mix(in srgb, var(--twb-accent) 28%, transparent);
   font-weight: 600;
 }
 
 .twb-badge.is-streak {
   color: var(--twb-warning-text);
   background: var(--twb-warning-soft);
-  border-color: color-mix(in srgb, var(--twb-warning) 35%, transparent);
   font-weight: 600;
 }
 
 .twb-badge.is-pomo {
   color: var(--twb-accent-text);
   background: var(--twb-accent-soft);
-  border-color: color-mix(in srgb, var(--twb-accent) 32%, transparent);
   font-weight: 600;
 }
 
 .twb-badge-q1 {
   color: var(--twb-danger-text);
   background: var(--twb-danger-soft);
-  border-color: color-mix(in srgb, var(--twb-danger) 34%, transparent);
   font-weight: 600;
 }
 
 .twb-badge-q2 {
   color: var(--twb-info-text);
   background: var(--twb-info-soft);
-  border-color: color-mix(in srgb, var(--twb-info) 34%, transparent);
   font-weight: 500;
 }
 
 .twb-badge-q3 {
   color: var(--twb-warning-text);
   background: var(--twb-warning-soft);
-  border-color: color-mix(in srgb, var(--twb-warning) 34%, transparent);
   font-weight: 500;
 }
 
 .twb-badge-q4 {
   color: var(--twb-neutral-text);
   background: var(--twb-surface-2);
-  border-color: var(--twb-border-strong);
 }
 
 .twb-settled-box {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px dashed var(--twb-border-strong);
+  border-top: 1px solid color-mix(in srgb, var(--twb-border) 68%, transparent);
 }
 
 .twb-settled-head-row {
@@ -1443,8 +1444,8 @@
 
 .twb-settled-head {
   font-size: 12px;
-  font-weight: 700;
-  color: var(--twb-success-text);
+  font-weight: 600;
+  color: var(--twb-muted);
 }
 
 .twb-link {
@@ -1530,19 +1531,30 @@
 .twb-matrix {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 .twb-quad {
-  background: var(--twb-surface-2);
+  background: color-mix(in srgb, var(--twb-surface-2) 68%, transparent);
   border: 1px solid var(--twb-border);
   border-radius: 10px;
   padding: 10px 11px;
-  min-height: 96px;
-  max-height: 220px;
+  min-height: 112px;
+  max-height: 268px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--twb-border-strong) transparent;
   transition: background-color var(--twb-dur-fast) var(--twb-ease),
     border-color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-quad::-webkit-scrollbar {
+  width: 5px;
+}
+
+.twb-quad::-webkit-scrollbar-thumb {
+  background: var(--twb-border-strong);
+  border-radius: 999px;
 }
 
 .twb-quad.is-dragover {
@@ -1552,11 +1564,24 @@
 
 .twb-quad-head {
   font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 6px;
+  font-weight: 600;
+  margin-bottom: 7px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.twb-quad-head-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.twb-quad-count {
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--twb-muted);
 }
 
 .twb-quad-q1 .twb-quad-head { color: var(--twb-danger-text); }
@@ -1571,11 +1596,19 @@
 .twb-quad-item {
   display: flex;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 6px;
-  font-size: 12px;
-  padding: 3px 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 5px 6px;
+  border-radius: 7px;
   cursor: grab;
   color: var(--twb-text);
+  transition: background-color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-quad-item:hover {
+  background: color-mix(in srgb, var(--twb-hover) 55%, transparent);
 }
 
 .twb-quad-item:active {
@@ -1584,18 +1617,21 @@
 
 .twb-quad-item.is-done .twb-quad-title {
   text-decoration: line-through;
-  opacity: 0.58;
+  opacity: 0.56;
 }
 
 .twb-quad-item.is-focusing {
   background: var(--twb-accent-soft);
-  border-left: 3px solid var(--twb-accent);
-  border-radius: 6px;
-  padding-left: 6px;
+  border: 1px solid color-mix(in srgb, var(--twb-accent) 30%, transparent);
+  border-radius: 7px;
+  padding: 4px 5px;
 }
 
 .twb-quad-title {
+  flex: 1;
+  min-width: 0;
   cursor: pointer;
+  word-break: break-word;
 }
 
 .twb-quad-analysis {
@@ -4932,33 +4968,32 @@ body[data-twb-mini-popout="1"] .view-content {
 
 /* ==================== 23. v1.1.1 方案 A：父子项目卡与子步骤抽屉 ==================== */
 .twb-quad-card-wrap.has-subtasks {
-  border: 1px solid color-mix(in srgb, var(--twb-border-strong) 75%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--twb-surface-alt) 55%, transparent);
-  padding: 2px;
+  border: none;
+  background: transparent;
+  padding: 0;
 }
 
-.twb-root button.twb-subtask-toggle {
+.twb-quad-item > button.twb-subtask-toggle {
   display: inline-flex;
   align-items: center;
   height: auto;
   min-height: 0;
-  margin-left: 0;
-  border: 1px solid var(--twb-border);
+  margin-left: auto;
+  border: none;
   background: transparent;
-  color: var(--twb-muted);
-  border-radius: 5px;
-  padding: 1px 6px;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.35;
   box-shadow: none;
+  padding: 0 3px;
+  font-size: 11px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: var(--twb-faint);
   cursor: pointer;
   flex-shrink: 0;
 }
 
-.twb-quad-item > button.twb-subtask-toggle {
-  margin-left: auto;
+.twb-quad-item > button.twb-subtask-toggle:hover {
+  background: transparent;
+  color: var(--twb-accent-text);
 }
 
 .twb-root button.twb-subtask-toggle:hover {

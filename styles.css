@@ -4889,3 +4889,45 @@ body[data-twb-mini-popout="1"] .view-content {
   width: 100%;
   font-size: 11.5px;
 }
+
+.twb-task-row.is-drawer-open {
+  flex-wrap: wrap;
+}
+
+.twb-task-row > .twb-subtask-drawer {
+  flex: 1 0 calc(100% - 24px);
+}
+
+.twb-root button.twb-quad-subtask-add {
+  margin-left: auto;
+  border: 1px solid var(--twb-border);
+  background: var(--twb-surface-alt);
+  color: var(--twb-muted);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  box-shadow: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--twb-dur-fast) var(--twb-ease),
+    border-color var(--twb-dur-fast) var(--twb-ease),
+    color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-quad-item:hover .twb-quad-subtask-add,
+.twb-quad-item:focus-within .twb-quad-subtask-add {
+  opacity: 1;
+}
+
+.twb-root button.twb-quad-subtask-add:hover {
+  border-color: var(--twb-accent);
+  color: var(--twb-accent-text);
+}
+
+@media (hover: none) {
+  .twb-root button.twb-quad-subtask-add {
+    opacity: 0.78;
+  }
+}

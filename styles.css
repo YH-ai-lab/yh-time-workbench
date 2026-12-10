@@ -13,6 +13,7 @@
   --twb-bg: #f4f1ea;
   --twb-surface: #faf8f4;
   --twb-surface-2: #efece4;
+  --twb-surface-alt: var(--twb-surface-2);
   --twb-hover: #e7e2d7;
   --twb-border: #e3ddd1;
   --twb-border-strong: #cfc7b8;
@@ -4826,7 +4827,7 @@ body[data-twb-mini-popout="1"] .view-content {
   padding: 8px 10px;
   border-left: 2px solid color-mix(in srgb, var(--twb-accent) 45%, transparent);
   border-radius: 0 8px 8px 0;
-  background: color-mix(in srgb, var(--twb-surface-alt) 72%, transparent);
+  background: color-mix(in srgb, var(--twb-surface-2) 74%, transparent);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -4839,9 +4840,9 @@ body[data-twb-mini-popout="1"] .view-content {
 
 .twb-subtask-bar {
   width: 100%;
-  height: 4px;
+  height: 3px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--twb-border-strong) 45%, transparent);
+  background: color-mix(in srgb, var(--twb-border-strong) 50%, transparent);
   overflow: hidden;
 }
 
@@ -4855,7 +4856,7 @@ body[data-twb-mini-popout="1"] .view-content {
 .twb-subtask-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .twb-subtask-row {
@@ -4863,7 +4864,15 @@ body[data-twb-mini-popout="1"] .view-content {
   align-items: center;
   gap: 6px;
   font-size: 12px;
+  padding: 2px 4px;
+  border-radius: 6px;
   min-width: 0;
+  cursor: grab;
+  transition: background-color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-subtask-row:hover {
+  background: color-mix(in srgb, var(--twb-hover) 55%, transparent);
 }
 
 .twb-subtask-row.is-done .twb-subtask-title {
@@ -4880,14 +4889,69 @@ body[data-twb-mini-popout="1"] .view-content {
   cursor: pointer;
 }
 
+.twb-subtask-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-subtask-row:hover .twb-subtask-actions,
+.twb-subtask-row:focus-within .twb-subtask-actions {
+  opacity: 1;
+}
+
+.twb-root button.twb-subtask-action-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--twb-muted);
+  border-radius: 5px;
+  padding: 0 5px;
+  font-size: 11px;
+  line-height: 1.45;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.twb-root button.twb-subtask-action-btn:hover {
+  background: var(--twb-surface);
+  border-color: var(--twb-border);
+  color: var(--twb-text);
+}
+
+.twb-root button.twb-subtask-action-btn.is-danger:hover {
+  color: var(--twb-danger-text);
+  border-color: color-mix(in srgb, var(--twb-danger) 40%, transparent);
+}
+
+@media (hover: none) {
+  .twb-subtask-actions {
+    opacity: 0.85;
+  }
+}
+
 .twb-subtask-add-row {
   display: flex;
   align-items: center;
+  gap: 5px;
 }
 
 .twb-subtask-add-input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   font-size: 11.5px;
+}
+
+.twb-subtask-submit-btn,
+.twb-subtask-ai-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.twb-task-row {
+  position: relative;
 }
 
 .twb-task-row.is-drawer-open {
@@ -4896,6 +4960,67 @@ body[data-twb-mini-popout="1"] .view-content {
 
 .twb-task-row > .twb-subtask-drawer {
   flex: 1 0 calc(100% - 24px);
+}
+
+.twb-task-row.is-dragging,
+.twb-quad-item.is-dragging,
+.twb-subtask-row.is-dragging {
+  opacity: 0.48;
+}
+
+.twb-drop-nest-hint {
+  display: none;
+  position: absolute;
+  right: 10px;
+  top: 6px;
+  z-index: 3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--twb-accent);
+  color: var(--twb-on-accent);
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.twb-task-row.is-drop-nest-target,
+.twb-quad-item.is-drop-nest-target {
+  background: var(--twb-accent-soft) !important;
+  outline: 1.5px dashed var(--twb-accent);
+  outline-offset: -1px;
+  border-radius: 8px;
+}
+
+.twb-task-row.is-drop-nest-target > .twb-drop-nest-hint {
+  display: inline-flex;
+  align-items: center;
+}
+
+.twb-promote-dropzone {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--twb-border-strong);
+  background: var(--twb-surface-2);
+  color: var(--twb-muted);
+  font-size: 11.5px;
+  transition: border-color var(--twb-dur-fast) var(--twb-ease),
+    background-color var(--twb-dur-fast) var(--twb-ease),
+    color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.is-dragging-subtask .twb-promote-dropzone {
+  display: flex;
+}
+
+.twb-promote-dropzone.is-dragover {
+  border-color: var(--twb-accent);
+  background: var(--twb-accent-soft);
+  color: var(--twb-accent-text);
+  font-weight: 600;
 }
 
 .twb-root button.twb-quad-subtask-add {

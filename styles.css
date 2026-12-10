@@ -675,6 +675,41 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
+.twb-root button.twb-view-flip-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 0;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--twb-border);
+  background-color: var(--twb-surface-2);
+  color: var(--twb-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  box-shadow: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--twb-dur-fast) var(--twb-ease),
+    border-color var(--twb-dur-fast) var(--twb-ease),
+    color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-root button.twb-view-flip-btn::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.twb-root button.twb-view-flip-btn:hover {
+  border-color: var(--twb-accent);
+  color: var(--twb-accent-text);
+  background-color: var(--twb-surface);
+}
+
 /* 搜索输入框与带清除叉号的容器 */
 .twb-search-wrap {
   position: relative;
@@ -4839,38 +4874,67 @@ body[data-twb-mini-popout="1"] .view-content {
   border-color: color-mix(in srgb, var(--twb-success) 35%, transparent);
 }
 
+.twb-root button.twb-subtask-toggle-inline {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  min-height: 0;
+  padding: 0 4px;
+  margin-left: 2px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--twb-faint);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-root button.twb-subtask-toggle-inline:hover {
+  color: var(--twb-accent-text);
+}
+
+.twb-root button.twb-subtask-toggle-inline.is-all-done {
+  color: var(--twb-success-text);
+}
+
 .twb-subtask-drawer {
-  margin: 4px 0 2px 22px;
-  padding: 2px 0 2px 12px;
-  border-left: 1.5px solid color-mix(in srgb, var(--twb-border-strong) 68%, transparent);
+  margin: 3px 0 1px 22px;
+  padding: 1px 0 1px 10px;
+  border-left: 1px solid color-mix(in srgb, var(--twb-border-strong) 62%, transparent);
   border-radius: 0;
   background: transparent;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .twb-task-row:hover > .twb-subtask-drawer {
-  border-left-color: color-mix(in srgb, var(--twb-accent) 45%, transparent);
+  border-left-color: color-mix(in srgb, var(--twb-accent) 42%, transparent);
 }
 
 .twb-subtask-drawer.is-compact {
-  margin: 4px 4px 4px 16px;
-  padding: 2px 0 2px 10px;
+  margin: 3px 4px 3px 16px;
+  padding: 1px 0 1px 9px;
 }
 
 .twb-subtask-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .twb-subtask-row {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
-  padding: 2px 4px;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 1.5px 4px;
   border-radius: 5px;
   min-width: 0;
   cursor: grab;
@@ -4957,55 +5021,6 @@ body[data-twb-mini-popout="1"] .view-content {
 @media (hover: none) {
   .twb-subtask-actions {
     opacity: 0.85;
-  }
-}
-
-.twb-subtask-ghost-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 2px 4px;
-}
-
-.twb-root button.twb-subtask-ghost-add,
-.twb-root button.twb-subtask-ghost-ai {
-  height: auto;
-  min-height: 0;
-  border: none;
-  background: transparent;
-  box-shadow: none;
-  padding: 1px 2px;
-  font-size: 11.5px;
-  line-height: 1.4;
-  color: var(--twb-faint);
-  cursor: pointer;
-  transition: color var(--twb-dur-fast) var(--twb-ease),
-    opacity var(--twb-dur-fast) var(--twb-ease);
-}
-
-.twb-root button.twb-subtask-ghost-add:hover {
-  color: var(--twb-text);
-}
-
-.twb-root button.twb-subtask-ghost-ai {
-  opacity: 0;
-}
-
-.twb-task-row:hover .twb-subtask-ghost-ai,
-.twb-quad-card-wrap:hover .twb-subtask-ghost-ai,
-.twb-subtask-ghost-row:focus-within .twb-subtask-ghost-ai {
-  opacity: 0.85;
-}
-
-.twb-root button.twb-subtask-ghost-ai:hover:not(:disabled) {
-  opacity: 1;
-  color: var(--twb-accent-text);
-}
-
-@media (hover: none) {
-  .twb-root button.twb-subtask-ghost-ai {
-    opacity: 0.78;
   }
 }
 

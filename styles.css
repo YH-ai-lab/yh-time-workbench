@@ -5912,3 +5912,59 @@ body[data-twb-mini-popout="1"] .view-content {
     pointer-events: auto;
   }
 }
+
+/* ==================== v1.3.0 收件箱与自动归档样式 ==================== */
+.twb-textarea.is-dragover,
+.twb-inbox-card.is-dragover {
+  border-color: var(--twb-accent);
+  background: color-mix(in srgb, var(--twb-accent) 6%, var(--twb-surface));
+}
+
+.twb-inbox-card {
+  margin-bottom: 12px;
+}
+
+.twb-inbox-empty {
+  font-size: 12px;
+  padding: 6px 2px 2px;
+}
+
+.twb-inbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.twb-inbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--twb-surface-alt);
+}
+
+.twb-root button.twb-inbox-name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  height: auto;
+  min-height: 0;
+  color: var(--twb-text);
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.twb-root button.twb-inbox-name:hover {
+  color: var(--twb-accent);
+}
+

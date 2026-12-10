@@ -1069,12 +1069,40 @@
 .twb-capture-seg {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 3px;
+  gap: 3px;
+  border-radius: 10px;
 }
 
-.twb-capture-seg .twb-seg-btn {
+.twb-root .twb-capture-seg button.twb-seg-btn {
+  width: 100%;
+  height: auto;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   padding: 5px 6px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 12.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.twb-root .twb-capture-seg button.twb-seg-btn:hover:not(.is-active) {
+  background-color: color-mix(in srgb, var(--twb-hover) 55%, transparent);
+}
+
+.twb-root .twb-capture-seg button.twb-seg-btn.is-active {
+  background-color: var(--twb-surface);
+  border-color: color-mix(in srgb, var(--twb-accent) 28%, var(--twb-border));
+  color: var(--twb-accent-text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
 }
 
 .twb-capture-form {
@@ -4816,8 +4844,9 @@ body[data-twb-mini-popout="1"] .view-content {
     min-width: 0;
   }
 
-  .twb-capture-seg .twb-seg-btn {
-    padding: 4px 8px;
+  .twb-root .twb-capture-seg button.twb-seg-btn {
+    padding: 5px 2px;
+    font-size: 12px;
     white-space: nowrap;
   }
 

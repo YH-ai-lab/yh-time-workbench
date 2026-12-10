@@ -1,7 +1,7 @@
 {
   "id": "yh-time-workbench",
   "name": "时间工作台",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "minAppVersion": "1.5.0",
   "description": "日/周/月/年/全部任务五层一体化时间与精力工作台，全本地 Markdown 存储并与 Task Genius 互通",
   "author": "YH",

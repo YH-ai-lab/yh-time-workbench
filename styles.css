@@ -1771,26 +1771,76 @@
   width: 102px;
 }
 
-/* ==================== 11. 五档心情按钮 & 植物系热力日历 ==================== */
+/* ==================== 11. 五档心情按钮 & 极简状态复盘卡片 ==================== */
+.twb-mood-head {
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.twb-mood-save-badge {
+  font-size: 11px;
+  color: var(--twb-muted);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.twb-mood-save-badge.is-visible {
+  opacity: 1;
+}
+
 .twb-mood-group {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
+  gap: 5px;
   margin-bottom: 8px;
 }
 
 .twb-root button.twb-mood-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   border: 1px solid var(--twb-border);
   background-color: var(--twb-surface-2);
   box-shadow: none;
   color: var(--twb-text);
   border-radius: 8px;
   padding: 6px 4px;
-  font-size: 11.5px;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color var(--twb-dur-fast) var(--twb-ease),
     border-color var(--twb-dur-fast) var(--twb-ease),
     transform var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-mood-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--twb-muted);
+  opacity: 0.45;
+}
+
+.twb-mood-btn[data-mood="1"] .twb-mood-dot,
+.twb-mood-btn[data-mood="2"] .twb-mood-dot {
+  background-color: var(--twb-danger);
+}
+
+.twb-mood-btn[data-mood="3"] .twb-mood-dot {
+  background-color: var(--twb-info);
+}
+
+.twb-mood-btn[data-mood="4"] .twb-mood-dot,
+.twb-mood-btn[data-mood="5"] .twb-mood-dot {
+  background-color: var(--twb-success);
+}
+
+.twb-mood-btn.is-active .twb-mood-dot {
+  opacity: 1;
 }
 
 .twb-root button.twb-mood-btn:hover {
@@ -1807,14 +1857,14 @@
   background-color: var(--twb-danger-soft);
   border-color: var(--twb-danger);
   color: var(--twb-danger-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .twb-root button.twb-mood-btn.is-active[data-mood="3"] {
   background-color: var(--twb-info-soft);
   border-color: var(--twb-info);
   color: var(--twb-info-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .twb-root button.twb-mood-btn.is-active[data-mood="4"],
@@ -1822,7 +1872,147 @@
   background-color: var(--twb-success-soft);
   border-color: var(--twb-success);
   color: var(--twb-success-text);
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.twb-mood-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.twb-root button.twb-state-chip {
+  border: 1px solid var(--twb-border);
+  background-color: var(--twb-surface-2);
+  color: var(--twb-muted);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color var(--twb-dur-fast) var(--twb-ease),
+    border-color var(--twb-dur-fast) var(--twb-ease),
+    color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-root button.twb-state-chip:hover {
+  border-color: var(--twb-border-strong);
+  color: var(--twb-text);
+}
+
+.twb-root button.twb-state-chip.is-active {
+  background-color: var(--twb-accent-soft);
+  border-color: var(--twb-accent);
+  color: var(--twb-accent-text);
+  font-weight: 600;
+}
+
+.twb-root button.twb-state-chip-add {
+  padding: 2px 7px;
+  border-style: dashed;
+}
+
+.twb-root input.twb-state-custom-input {
+  width: 96px;
+  height: 22px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--twb-accent);
+  background-color: var(--twb-surface);
+  color: var(--twb-text);
+  font-size: 11px;
+  outline: none;
+}
+
+.twb-review-box {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  border: 1px solid var(--twb-border);
+  border-radius: 8px;
+  background-color: var(--twb-surface-2);
+  transition: border-color var(--twb-dur-fast) var(--twb-ease),
+    background-color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-review-box:focus-within {
+  border-color: var(--twb-accent);
+  background-color: var(--twb-surface);
+}
+
+.twb-root textarea.twb-review-inline-input {
+  width: 100%;
+  min-height: 36px;
+  max-height: 168px;
+  padding: 8px 66px 8px 10px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--twb-text);
+  font-size: 12.5px;
+  line-height: 1.5;
+  resize: none;
+  overflow-y: auto;
+  outline: none;
+}
+
+.twb-root textarea.twb-review-inline-input::placeholder {
+  color: var(--twb-muted);
+  opacity: 0.75;
+}
+
+.twb-root button.twb-review-ai-btn {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--twb-muted);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color var(--twb-dur-fast) var(--twb-ease),
+    color var(--twb-dur-fast) var(--twb-ease),
+    border-color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-root button.twb-review-ai-btn:hover:not(:disabled) {
+  background-color: var(--twb-accent-soft);
+  border-color: var(--twb-accent);
+  color: var(--twb-accent-text);
+}
+
+.twb-root button.twb-review-ai-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.twb-mood-rescue {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.twb-root button.twb-mood-rescue-link {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 2px 0;
+  font-size: 11px;
+  color: var(--twb-muted);
+  cursor: pointer;
+  transition: color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-root button.twb-mood-rescue-link:hover {
+  color: var(--twb-danger-text);
+  text-decoration: underline;
 }
 
 .twb-cal-grid {
@@ -4255,30 +4445,6 @@ body[data-twb-mini-popout="1"] .view-content {
   padding: 6px 10px 8px 10px;
   background: var(--twb-surface);
   border-top: 1px solid color-mix(in srgb, var(--twb-danger) 20%, var(--twb-border));
-}
-
-/* 渐进式心情复盘展开触发条 */
-.twb-root button.twb-review-expand-trigger {
-  width: 100%;
-  text-align: left;
-  padding: 7px 10px;
-  margin-top: 2px;
-  border-radius: 8px;
-  border: 1px dashed var(--twb-border-strong);
-  background-color: transparent;
-  color: var(--twb-muted);
-  font-size: 12px;
-  cursor: pointer;
-  box-shadow: none;
-  transition: border-color var(--twb-dur-fast) var(--twb-ease),
-    color var(--twb-dur-fast) var(--twb-ease),
-    background-color var(--twb-dur-fast) var(--twb-ease);
-}
-
-.twb-root button.twb-review-expand-trigger:hover {
-  border-color: var(--twb-accent);
-  color: var(--twb-accent-text);
-  background-color: var(--twb-surface-2);
 }
 
 /* ==================== 20. Flomo 风格速记卡片流与灵感库 ==================== */

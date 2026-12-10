@@ -4883,6 +4883,20 @@ body[data-twb-mini-popout="1"] .view-content {
   margin-top: 0;
 }
 
+.twb-subtask-idx {
+  min-width: 14px;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--twb-faint);
+  text-align: right;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.twb-subtask-row.is-done .twb-subtask-idx {
+  opacity: 0.55;
+}
+
 .twb-subtask-row:hover {
   background: color-mix(in srgb, var(--twb-hover) 45%, transparent);
 }

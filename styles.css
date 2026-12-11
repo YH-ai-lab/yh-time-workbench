@@ -725,34 +725,28 @@
 }
 
 .twb-todo-head {
-  flex-wrap: nowrap;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 10px 14px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--twb-border);
 }
 
 .twb-todo-title-group {
   flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
 }
 
 .twb-todo-tools {
-  flex: 1;
-  min-width: 0;
+  flex: 0 0 auto;
   flex-wrap: nowrap;
   justify-content: flex-end;
+  align-items: center;
   gap: 8px;
 }
 
 .twb-todo-tools .twb-btn {
   flex-shrink: 0;
-}
-
-.twb-root .twb-todo-tools button.twb-view-flip-btn {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  height: 30px;
-  padding: 0 14px;
 }
 
 .twb-root button.twb-card-title-btn {
@@ -6796,5 +6790,374 @@ body[data-twb-mini-popout="1"] .view-content {
   .twb-split-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==================== v1.6.1 Stitch 1:1 底层视觉对齐（深空素白按钮 + 单行聚焦待办 + 番茄环槽） ==================== */
+
+/* 深空午夜高对比素白主按钮（对齐 Stitch #E5E7EB 底 + #090A0D 字） */
+.twb-root[data-twb-theme="night"] button.twb-btn-primary,
+.twb-modal[data-twb-theme="night"] button.twb-btn-primary {
+  background-color: #e5e7eb;
+  color: #090a0d;
+  border-color: #e5e7eb;
+}
+
+.twb-root[data-twb-theme="night"] button.twb-btn-primary:hover:not(:disabled),
+.twb-modal[data-twb-theme="night"] button.twb-btn-primary:hover:not(:disabled) {
+  background-color: #ffffff;
+  color: #090a0d;
+  border-color: #ffffff;
+}
+
+/* 语义色点精确对齐 Stitch（Q1 靛蓝/陶红、Q2 薄荷绿/鼠尾草绿、Q3/Q4 柔灰） */
+.twb-task-dot {
+  margin-top: 0;
+}
+.twb-task-dot.is-q1 {
+  background: var(--twb-accent);
+}
+.twb-task-dot.is-q2 {
+  background: var(--twb-success);
+}
+.twb-task-dot.is-q3,
+.twb-task-dot.is-q4 {
+  background: var(--twb-faint);
+}
+
+/* 今日聚焦待办头部微胶囊与分段切换 */
+.twb-todo-rem-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--twb-hover);
+  color: var(--twb-muted);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.twb-todo-view-seg {
+  flex-shrink: 0;
+}
+
+.twb-root button.twb-todo-imp-btn {
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* 逾期提醒柔和圆角横幅（对齐 Stitch bg-secondary-container） */
+.twb-day-todo-card .twb-overdue-inline {
+  margin: 10px 0 6px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--twb-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--twb-accent) 32%, transparent);
+}
+
+.twb-day-todo-card .twb-overdue-inline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.twb-day-todo-card .twb-overdue-inline-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--twb-accent-text);
+}
+
+.twb-root button.twb-overdue-toggle-btn {
+  height: auto;
+  min-height: 0;
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--twb-accent-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.twb-root button.twb-overdue-toggle-btn:hover {
+  text-decoration: underline;
+}
+
+/* 单行清爽任务流（对齐 Stitch Image 2） */
+.twb-day-todo-card .twb-task-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 4px;
+}
+
+.twb-day-todo-card .twb-task-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.twb-day-todo-card .twb-task-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.twb-day-todo-card .twb-task-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.twb-day-todo-card .twb-task-text {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--twb-text);
+}
+
+.twb-inline-q-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  flex-shrink: 0;
+}
+
+.twb-inline-q-pill.is-q1 {
+  background: var(--twb-accent-soft);
+  color: var(--twb-accent-text);
+}
+
+.twb-stitch-task-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+  opacity: 1 !important;
+}
+
+.twb-task-time-right {
+  font-size: 12px;
+  color: var(--twb-muted);
+  font-variant-numeric: tabular-nums;
+  margin-right: 2px;
+}
+
+.twb-task-hover-extras {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-task-row:hover .twb-task-hover-extras,
+.twb-task-row:focus-within .twb-task-hover-extras {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .twb-task-hover-extras {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.twb-root button.twb-task-focus-sq {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--twb-hover);
+  color: var(--twb-accent-text);
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--twb-dur-fast) var(--twb-ease),
+    color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-root button.twb-task-focus-sq:hover,
+.twb-root button.twb-task-focus-sq.is-active {
+  background: var(--twb-accent-soft);
+  border-color: color-mix(in srgb, var(--twb-accent) 42%, transparent);
+  color: var(--twb-accent-text);
+}
+
+/* 底部极简可折叠「今日已完成」 */
+.twb-day-todo-card .twb-settled-box {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--twb-border);
+}
+
+.twb-root button.twb-settled-summary-btn {
+  height: auto;
+  min-height: 0;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--twb-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.twb-root button.twb-settled-summary-btn:hover {
+  color: var(--twb-text);
+}
+
+/* Stitch 最新番茄专注：左 68px 圆环内嵌时钟 + 右虚线绑定槽 + 4 列预设 */
+.twb-pomo-stitch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding-top: 4px;
+}
+
+.twb-pomo-ring-slot-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.twb-pomo-ring-embed-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.twb-pomo-ring-clock {
+  position: absolute;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--twb-text);
+  letter-spacing: -0.02em;
+}
+
+.twb-pomo-ring-clock.is-overtime {
+  color: var(--twb-accent-text);
+  font-size: 12px;
+}
+
+.twb-pomo-slot-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.twb-pomo-phase-mini {
+  font-size: 11px;
+  margin: 0;
+}
+
+.twb-pomo-bound-dashed {
+  min-height: 48px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px dashed var(--twb-border-strong);
+  background: var(--twb-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.twb-pomo-bound-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.twb-root button.twb-pomo-bound-icon-btn {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--twb-muted);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.twb-root button.twb-pomo-bound-icon-btn:hover {
+  background: var(--twb-hover);
+  color: var(--twb-text);
+}
+
+.twb-root button.twb-pomo-bound-icon-btn.is-check:hover {
+  background: var(--twb-success-soft);
+  color: var(--twb-success);
+}
+
+.twb-pomo-drop-slot-compact {
+  min-height: 48px;
+  width: 100%;
+}
+
+.twb-pomo-free-slot {
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px dashed var(--twb-border);
+  background: var(--twb-surface-2);
+  color: var(--twb-muted);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.twb-pomo-presets-4col {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.twb-root .twb-pomo-presets-4col button.twb-btn {
+  width: 100%;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
 }
 

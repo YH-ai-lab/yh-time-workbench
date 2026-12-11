@@ -246,10 +246,15 @@
 }
 
 .twb-root button.twb-side-nav-btn.is-active {
-  color: var(--twb-accent-text);
-  background-color: var(--twb-accent-soft);
-  border-color: color-mix(in srgb, var(--twb-accent) 28%, transparent);
+  color: var(--twb-text);
+  background-color: var(--twb-surface);
+  border-color: var(--twb-border);
+  box-shadow: var(--twb-shadow);
   font-weight: 600;
+}
+
+.twb-root button.twb-side-nav-btn.is-active .twb-side-icon {
+  color: var(--twb-accent);
 }
 
 .twb-side-icon {
@@ -6406,6 +6411,261 @@ body[data-twb-mini-popout="1"] .view-content {
 @media (max-width: 520px) {
   .twb-wk-board-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== v1.5.1 日工作台 Stitch 像素级对齐 ==================== */
+.twb-side-top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.twb-side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 6px 4px;
+}
+
+.twb-side-brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--twb-accent);
+  color: var(--twb-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.twb-side-brand-text {
+  min-width: 0;
+}
+
+.twb-side-brand-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--twb-text);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.twb-side-brand-sub {
+  font-size: 10px;
+  color: var(--twb-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.twb-shell.is-sidebar-collapsed .twb-side-brand {
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.twb-shell.is-sidebar-collapsed .twb-side-brand-text {
+  display: none;
+}
+
+/* 透明极简 Day Header */
+.twb-day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  padding: 2px 2px 0;
+}
+
+.twb-day-header-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  min-width: 0;
+}
+
+.twb-page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--twb-text);
+}
+
+.twb-day-header-date {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--twb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.twb-day-header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.twb-day-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--twb-surface);
+  border: 1px solid var(--twb-border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--twb-muted);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--twb-shadow);
+}
+
+.twb-day-hero-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--twb-success);
+  flex-shrink: 0;
+}
+
+.twb-rhythm-pill.is-compact {
+  font-size: 11.5px;
+  padding: 3px 9px;
+}
+
+/* 单行极简待办快速录入 */
+.twb-capture-inline-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.twb-capture-single-input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 6px 11px;
+  font-size: 13px;
+}
+
+.twb-root button.twb-capture-inline-submit,
+.twb-root button.twb-capture-inline-ai {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 13px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 今日待办 divide-y 极简细线清单 */
+.twb-day-todo-card .twb-task-list {
+  gap: 0;
+}
+
+.twb-day-todo-card .twb-task-row {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--twb-border);
+  border-radius: 0;
+  padding: 10px 4px;
+  margin: 0;
+  box-shadow: none;
+}
+
+.twb-day-todo-card .twb-task-row:last-child {
+  border-bottom: none;
+}
+
+.twb-day-todo-card .twb-task-row:hover {
+  background: color-mix(in srgb, var(--twb-hover) 45%, transparent);
+  border-radius: 6px;
+}
+
+.twb-day-todo-card .twb-task-title-text {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* 番茄专注 Hero 居中对称卡片 */
+.twb-pomo-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 6px 0 4px;
+}
+
+.twb-pomo-bound-hero {
+  width: 100%;
+  justify-content: center;
+}
+
+.twb-pomo-clock-hero {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 0;
+  color: var(--twb-text);
+}
+
+.twb-pomo-linear-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--twb-surface-2);
+  overflow: hidden;
+}
+
+.twb-pomo-linear-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--twb-accent);
+  transition: width 320ms var(--twb-ease);
+}
+
+.twb-pomo-linear-fill.is-break {
+  background: var(--twb-success);
+}
+
+.twb-pomo-presets-center {
+  justify-content: center;
+}
+
+.twb-pomo-actions-hero {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.twb-root button.twb-pomo-primary-wide {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  height: 34px;
+}
+
+@media (max-width: 640px) {
+  .twb-page-title {
+    font-size: 19px;
+  }
+  .twb-capture-inline-row {
+    flex-wrap: wrap;
+  }
+  .twb-capture-single-input {
+    min-width: 100%;
   }
 }
 

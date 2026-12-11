@@ -7161,3 +7161,1517 @@ body[data-twb-mini-popout="1"] .view-content {
   font-variant-numeric: tabular-nums;
 }
 
+/* ==================== v1.6.2 其余 7 页全量 Stitch 1:1 底层重构 ==================== */
+
+.twb-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.twb-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-day-hero-pill strong.is-accent {
+  color: var(--twb-accent-text);
+}
+
+.twb-day-hero-pill strong.is-success {
+  color: var(--twb-success);
+}
+
+.twb-day-hero-dot.is-success {
+  background: var(--twb-success);
+}
+
+/* 全局推广单行 Stitch 任务流（全部任务 / 周 / 月均同步生效） */
+.twb-task-list .twb-task-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 6px;
+}
+
+.twb-task-list .twb-task-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.twb-task-list .twb-task-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.twb-task-list .twb-task-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.twb-task-list .twb-task-text {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--twb-text);
+}
+
+.twb-inline-q-pill.is-q2 {
+  background: var(--twb-success-soft);
+  color: var(--twb-success-text);
+}
+
+.twb-task-file-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  color: var(--twb-muted);
+  font-size: 11px;
+  text-decoration: none;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.twb-task-file-pill:hover {
+  border-color: var(--twb-border-strong);
+  color: var(--twb-text);
+}
+
+.twb-task-time-right.is-overdue {
+  color: var(--twb-accent-text);
+  font-weight: 600;
+}
+
+/* Stitch 周期页头步进器（周 / 月 / 年） */
+.twb-period-header-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.twb-period-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--twb-surface);
+  border: 1px solid var(--twb-border);
+  font-size: 12px;
+  color: var(--twb-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.twb-root button.twb-period-step-btn {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--twb-muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.twb-root button.twb-period-step-btn:hover {
+  background: var(--twb-hover);
+  color: var(--twb-text);
+}
+
+.twb-period-step-label {
+  padding: 0 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.twb-root button.twb-period-back-btn.is-current {
+  opacity: 0.72;
+}
+
+/* Stitch 统一 3 列统计盒 + 四象限占比条 */
+.twb-stitch-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.twb-stitch-metrics-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.twb-stitch-metric-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.twb-stitch-metric-label {
+  font-size: 12px;
+  color: var(--twb-muted);
+}
+
+.twb-stitch-metric-value {
+  margin-top: 3px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--twb-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.twb-stitch-metric-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--twb-muted);
+}
+
+.twb-stitch-metric-sub.is-success {
+  color: var(--twb-success);
+}
+
+.twb-stitch-metric-sub.is-accent {
+  color: var(--twb-accent-text);
+}
+
+.twb-stitch-metric-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--twb-hover);
+  color: var(--twb-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.twb-stitch-metric-pill.is-success {
+  background: var(--twb-success-soft);
+  color: var(--twb-success);
+}
+
+.twb-stitch-metric-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--twb-muted);
+  white-space: nowrap;
+}
+
+.twb-stitch-metric-tag.is-success {
+  color: var(--twb-success);
+}
+
+.twb-stitch-metric-tag.is-accent {
+  color: var(--twb-accent-text);
+}
+
+/* 四象限分布条（Stitch 8px 细条 + 顶部标题图例同行） */
+.twb-stitch-quad-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 0;
+}
+
+.twb-quad-analysis-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.twb-quad-analysis-title {
+  font-weight: 600;
+  color: var(--twb-text);
+}
+
+.twb-stitch-quad-bar .twb-stacked-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--twb-surface-2);
+  overflow: hidden;
+}
+
+.twb-seg-q1 {
+  background: var(--twb-accent) !important;
+}
+
+.twb-seg-q2 {
+  background: var(--twb-success) !important;
+}
+
+.twb-seg-q3 {
+  background: var(--twb-faint) !important;
+}
+
+.twb-seg-q4 {
+  background: var(--twb-hover) !important;
+}
+
+/* 周工作台独立七日看板（对齐 Stitch 7 列独立圆角卡） */
+.twb-wk-board-standalone {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.twb-wk-board-standalone .twb-wk-day-card {
+  background: var(--twb-surface);
+  border: 1px solid var(--twb-border);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.twb-wk-board-standalone .twb-wk-day-card.is-today {
+  border-color: var(--twb-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--twb-accent) 22%, transparent);
+}
+
+.twb-wk-day-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.twb-wk-board-standalone .twb-wk-day-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--twb-border);
+  cursor: pointer;
+}
+
+.twb-wk-day-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.twb-wk-day-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--twb-text);
+}
+
+.twb-wk-day-title.is-today {
+  color: var(--twb-accent-text);
+}
+
+.twb-wk-day-date {
+  font-size: 11px;
+  color: var(--twb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.twb-wk-day-ratio {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--twb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.twb-wk-day-ratio.is-all-done {
+  color: var(--twb-success);
+}
+
+.twb-wk-day-ratio.is-today {
+  color: var(--twb-accent-text);
+}
+
+.twb-wk-board-standalone .twb-wk-day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.twb-wk-board-standalone .twb-wk-day-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--twb-text);
+  cursor: pointer;
+  transition: border-color var(--twb-dur-fast) var(--twb-ease),
+    background-color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-wk-board-standalone .twb-wk-day-item:hover {
+  border-color: var(--twb-border-strong);
+}
+
+.twb-wk-board-standalone .twb-wk-day-item.is-done {
+  color: var(--twb-muted);
+  text-decoration: line-through;
+  opacity: 0.78;
+}
+
+.twb-wk-board-standalone .twb-wk-day-item.is-q1-active {
+  background: var(--twb-accent-soft);
+  border-color: color-mix(in srgb, var(--twb-accent) 34%, transparent);
+  color: var(--twb-accent-text);
+  font-weight: 500;
+}
+
+.twb-wk-day-item-glyph {
+  flex-shrink: 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.twb-root button.twb-wk-day-add-btn {
+  width: 100%;
+  padding: 5px 8px;
+  min-height: 0;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: var(--twb-surface-2);
+  color: var(--twb-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  justify-content: center;
+}
+
+.twb-root button.twb-wk-day-add-btn:hover {
+  background: var(--twb-hover);
+  color: var(--twb-text);
+}
+
+.twb-root button.twb-wk-day-add-btn.is-today {
+  font-weight: 600;
+}
+
+/* 并排 2 列网格（周：情绪+沉淀；月：情绪+月度例行） */
+.twb-stitch-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.twb-mood-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.twb-mood-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.twb-wk-mood-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.twb-root button.twb-wk-mood-cell {
+  padding: 5px 3px;
+  min-height: 0;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--twb-surface-2);
+  color: var(--twb-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
+  cursor: pointer;
+  justify-content: center;
+}
+
+.twb-root button.twb-wk-mood-cell:hover {
+  color: var(--twb-text);
+  border-color: var(--twb-border);
+}
+
+.twb-root button.twb-wk-mood-cell.is-today {
+  background: var(--twb-accent-soft);
+  color: var(--twb-accent-text);
+  font-weight: 600;
+}
+
+/* 统一未完成 / 已完成沉淀双盒 */
+.twb-sediment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.twb-sediment-box {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.twb-sediment-box-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.twb-sediment-box-title.is-open {
+  color: var(--twb-accent-text);
+}
+
+.twb-sediment-box-title.is-done {
+  color: var(--twb-success);
+}
+
+.twb-sediment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.twb-sediment-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--twb-text);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 5px;
+  min-width: 0;
+}
+
+.twb-sediment-item:hover {
+  background: var(--twb-hover);
+}
+
+.twb-sediment-item.is-done {
+  color: var(--twb-muted);
+  text-decoration: line-through;
+}
+
+.twb-sediment-glyph {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.twb-sediment-glyph.is-done {
+  color: var(--twb-success);
+}
+
+.twb-sediment-glyph.is-q1 {
+  color: var(--twb-accent);
+}
+
+.twb-sediment-glyph.is-q2 {
+  color: var(--twb-success);
+}
+
+.twb-sediment-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-sediment-empty,
+.twb-sediment-more {
+  font-size: 11.5px;
+}
+
+/* 月工作台：Stitch 高格月历 & 单行凹槽月度例行 */
+.twb-cal-stitch-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.twb-cal-stitch-cell {
+  min-height: 68px !important;
+  padding: 8px 9px !important;
+  border-radius: 9px !important;
+  background: var(--twb-surface-2) !important;
+  border: 1px solid var(--twb-border) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.twb-cal-stitch-cell:hover {
+  border-color: var(--twb-border-strong) !important;
+  background: var(--twb-hover) !important;
+}
+
+.twb-cal-stitch-cell.is-today {
+  background: var(--twb-accent-soft) !important;
+  border-color: var(--twb-accent) !important;
+}
+
+.twb-cal-stitch-empty {
+  min-height: 68px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--twb-surface-2) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--twb-border) 50%, transparent);
+}
+
+.twb-cal-stitch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.twb-cal-stitch-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--twb-text);
+}
+
+.twb-cal-stitch-num.is-today {
+  color: var(--twb-accent-text);
+  font-weight: 700;
+}
+
+.twb-cal-stitch-stat {
+  font-size: 10.5px;
+  color: var(--twb-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-cal-stitch-stat.is-all-done {
+  color: var(--twb-success);
+  font-weight: 500;
+}
+
+.twb-cal-stitch-stat.is-today {
+  color: var(--twb-accent-text);
+  font-weight: 600;
+}
+
+.twb-monthly-stitch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.twb-monthly-stitch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+}
+
+.twb-root button.twb-monthly-stitch-toggle {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  min-height: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.twb-monthly-stitch-chk {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--twb-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.twb-monthly-stitch-chk.is-done {
+  background: var(--twb-success);
+  border-color: var(--twb-success);
+  color: #090a0d;
+}
+
+.twb-monthly-stitch-title {
+  font-size: 12.5px;
+  color: var(--twb-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-monthly-stitch-row.is-done .twb-monthly-stitch-title {
+  color: var(--twb-muted);
+  text-decoration: line-through;
+}
+
+.twb-monthly-stitch-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.twb-monthly-stitch-meta {
+  font-size: 11px;
+  color: var(--twb-muted);
+  white-space: nowrap;
+}
+
+.twb-monthly-stitch-meta.is-done {
+  color: var(--twb-success);
+}
+
+.twb-monthly-stitch-meta.is-accent {
+  color: var(--twb-accent-text);
+}
+
+.twb-root button.twb-monthly-stitch-icon {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.twb-root button.twb-monthly-stitch-icon:hover {
+  background: var(--twb-hover);
+  border-color: var(--twb-border);
+}
+
+.twb-monthly-stitch-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.twb-monthly-stitch-add .twb-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 年工作台：热力图顶栏 + 1-12 月竖柱产出节奏 */
+.twb-yr-heat-head-left,
+.twb-yr-heat-head-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.twb-yr-heat-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--twb-muted);
+}
+
+.twb-yr-heat-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.twb-yr-rhythm-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.twb-yr-rhythm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.twb-yr-rhythm-title {
+  font-weight: 600;
+  color: var(--twb-text);
+}
+
+.twb-yr-rhythm-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  height: 104px;
+  padding-top: 6px;
+}
+
+.twb-root button.twb-yr-rhythm-col {
+  height: 100%;
+  padding: 0;
+  min-height: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.twb-yr-rhythm-track {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.twb-yr-rhythm-bar {
+  width: 100%;
+  border-radius: 5px 5px 2px 2px;
+  background: var(--twb-hover);
+  transition: opacity var(--twb-dur-fast) var(--twb-ease),
+    transform var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-yr-rhythm-bar.is-active {
+  background: color-mix(in srgb, var(--twb-success) 68%, transparent);
+}
+
+.twb-yr-rhythm-bar.is-peak {
+  background: var(--twb-success);
+}
+
+.twb-yr-rhythm-bar.is-current {
+  background: var(--twb-accent);
+}
+
+.twb-root button.twb-yr-rhythm-col:hover .twb-yr-rhythm-bar {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.twb-yr-rhythm-lbl {
+  font-size: 10.5px;
+  color: var(--twb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.twb-root button.twb-yr-rhythm-col.is-current .twb-yr-rhythm-lbl {
+  color: var(--twb-accent-text);
+  font-weight: 600;
+}
+
+/* 周期复盘卡 Stitch 顶栏 */
+.twb-review-head-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.twb-review-path-hint {
+  font-size: 11px;
+  color: var(--twb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.twb-root button.twb-btn-ai-subtle {
+  background: var(--twb-surface-2);
+  border-color: var(--twb-border);
+  color: var(--twb-text);
+  font-weight: 600;
+}
+
+.twb-root button.twb-btn-ai-subtle:hover {
+  background: var(--twb-hover);
+  border-color: var(--twb-border-strong);
+}
+
+/* Stitch 统一凹槽列表卡片（全部任务 / 收件箱 / 全部速记时间流） */
+.twb-stitch-list-card {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.twb-stitch-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  background: var(--twb-surface-2);
+  border-bottom: 1px solid var(--twb-border);
+}
+
+.twb-stitch-list-head-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.twb-stitch-head-ico {
+  font-size: 15px;
+}
+
+.twb-stitch-list-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--twb-text);
+}
+
+.twb-stitch-list-hint {
+  font-size: 11.5px;
+  color: var(--twb-muted);
+}
+
+.twb-stitch-list-card .twb-all-results {
+  padding: 4px 12px 8px;
+}
+
+/* 全部任务：Stitch 筛选栏 + 快捷新建条 */
+.twb-all-quick-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+.twb-all-quick-add .twb-input {
+  flex: 1;
+}
+
+.twb-all-filter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 15px !important;
+}
+
+.twb-all-filter-row1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.twb-all-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.twb-root button.twb-all-filter-pill {
+  padding: 4px 11px;
+  min-height: 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--twb-surface-2);
+  color: var(--twb-muted);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.twb-root button.twb-all-filter-pill:hover {
+  color: var(--twb-text);
+  background: var(--twb-hover);
+}
+
+.twb-root button.twb-all-filter-pill.is-active {
+  background: var(--twb-hover);
+  border-color: var(--twb-border-strong);
+  color: var(--twb-text);
+  font-weight: 600;
+}
+
+.twb-root button.twb-all-filter-pill.is-overdue-hint {
+  background: var(--twb-accent-soft);
+  color: var(--twb-accent-text);
+  font-weight: 600;
+}
+
+.twb-all-batch-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.twb-all-filter-row2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--twb-border);
+}
+
+.twb-all-filter-row2 .twb-search-box {
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+
+.twb-all-selects {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 收件箱与速记：Stitch 文件行 + 单行底栏 + 一体化时间流 */
+.twb-inbox-stitch-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.twb-inbox-stitch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--twb-border);
+  transition: background-color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-inbox-stitch-row:last-child {
+  border-bottom: none;
+}
+
+.twb-inbox-stitch-row:hover {
+  background: var(--twb-hover);
+}
+
+.twb-inbox-stitch-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.twb-inbox-type-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.twb-inbox-type-box.is-pdf {
+  background: var(--twb-accent-soft);
+  color: var(--twb-accent-text);
+}
+
+.twb-inbox-type-box.is-img {
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  color: var(--twb-success);
+}
+
+.twb-inbox-type-box.is-doc {
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  color: var(--twb-text);
+}
+
+.twb-inbox-stitch-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.twb-root button.twb-inbox-stitch-name {
+  padding: 0;
+  min-height: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--twb-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-root button.twb-inbox-stitch-name:hover {
+  color: var(--twb-accent-text);
+}
+
+.twb-inbox-stitch-sub {
+  font-size: 11.5px;
+  color: var(--twb-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-inbox-stitch-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.twb-stitch-list-card .twb-inbox-empty {
+  padding: 16px;
+}
+
+.twb-memo-capture-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.twb-memo-capture-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.twb-root button.twb-memo-attach-pill {
+  padding: 2px 9px;
+  min-height: 0;
+  border-radius: 999px;
+  border: 1px dashed var(--twb-border-strong);
+  background: transparent;
+  color: var(--twb-muted);
+  font-size: 11.5px;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.twb-root button.twb-memo-attach-pill:hover {
+  color: var(--twb-text);
+  border-color: var(--twb-accent);
+}
+
+.twb-memo-stream-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.twb-memo-tag-cloud-inset {
+  margin: 0 !important;
+  padding: 9px 16px !important;
+  border-top: none !important;
+  border-bottom: 1px solid var(--twb-border);
+  background: color-mix(in srgb, var(--twb-surface-2) 55%, transparent);
+}
+
+.twb-memo-insight-inset {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--twb-border);
+  background: color-mix(in srgb, var(--twb-accent-soft) 45%, var(--twb-surface));
+}
+
+.twb-memo-stream-divided {
+  gap: 0 !important;
+}
+
+.twb-memo-stream-divided .twb-memo-card {
+  border: none;
+  border-bottom: 1px solid var(--twb-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 13px 16px;
+}
+
+.twb-memo-stream-divided .twb-memo-card:last-child {
+  border-bottom: none;
+}
+
+.twb-memo-stream-divided .twb-memo-card:hover {
+  background: var(--twb-hover);
+}
+
+/* 提示词库 & AI Skills：Stitch 堆叠页头 + 高对比分类 Tab + 变量芯片 + 右栏检查器 */
+.twb-stitch-stacked-head {
+  align-items: flex-end;
+}
+
+.twb-stitch-head-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.twb-stitch-head-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--twb-muted);
+}
+
+.twb-root button.twb-stitch-cat-tab.is-active {
+  background: var(--twb-text);
+  border-color: var(--twb-text);
+  color: var(--twb-bg);
+  font-weight: 600;
+}
+
+.twb-root[data-twb-theme="night"] button.twb-stitch-cat-tab.is-active {
+  background: #e5e7eb;
+  border-color: #e5e7eb;
+  color: #090a0d;
+}
+
+.twb-var-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: 4px;
+  background: var(--twb-accent-soft);
+  color: var(--twb-accent-text);
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.twb-stitch-prompt-card,
+.twb-stitch-skill-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  cursor: pointer;
+}
+
+.twb-stitch-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.twb-stitch-card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.twb-stitch-cat-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  color: var(--twb-text);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.twb-stitch-star.is-pinned {
+  color: var(--twb-accent);
+  font-size: 14px;
+}
+
+.twb-stitch-card-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--twb-text);
+}
+
+.twb-stitch-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--twb-border);
+}
+
+.twb-stitch-card-foot-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--twb-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-stitch-skill-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.twb-stitch-skill-ico-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.twb-stitch-skill-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.twb-stitch-skill-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--twb-muted);
+  min-width: 0;
+}
+
+.twb-stitch-skill-trigger .is-accent {
+  color: var(--twb-accent);
+  flex-shrink: 0;
+}
+
+.twb-runner-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.twb-runner-head-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.twb-runner-vars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.twb-runner-var-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.twb-runner-var-lbl {
+  font-size: 11.5px;
+}
+
+.twb-runner-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.twb-root button.twb-skill-dev-pill-btn {
+  cursor: pointer;
+  border: 1px solid var(--twb-border);
+  box-shadow: none;
+}
+
+.twb-root button.twb-skill-dev-pill-btn:hover {
+  border-color: var(--twb-border-strong);
+}
+
+.twb-skill-status-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  color: var(--twb-muted);
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.twb-skill-status-badge.is-ready {
+  color: var(--twb-success);
+}
+
+.twb-skill-cmd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--twb-bg);
+  border: 1px solid var(--twb-border);
+}
+
+.twb-skill-cmd-code {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  color: var(--twb-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-root button.twb-skill-cmd-copy-btn {
+  padding: 2px 8px;
+  min-height: 0;
+  border: none;
+  border-radius: 5px;
+  background: var(--twb-surface-2);
+  color: var(--twb-success);
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.twb-root button.twb-skill-cmd-copy-btn:hover {
+  background: var(--twb-hover);
+}
+
+.twb-skill-pipeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.twb-skill-pipeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--twb-surface-2);
+  border: 1px solid var(--twb-border);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--twb-text);
+}
+
+.twb-skill-pipeline-idx {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--twb-surface);
+  border: 1px solid var(--twb-border);
+  color: var(--twb-accent-text);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.twb-seg-compact .twb-seg-btn {
+  padding: 2px 9px;
+  font-size: 11.5px;
+}
+
+@media (max-width: 1180px) {
+  .twb-wk-board-standalone {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .twb-stitch-metrics-3,
+  .twb-stitch-2col,
+  .twb-sediment-grid {
+    grid-template-columns: 1fr;
+  }
+  .twb-wk-board-standalone {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .twb-wk-board-standalone {
+    grid-template-columns: 1fr;
+  }
+  .twb-yr-rhythm-grid {
+    gap: 4px;
+  }
+}
+
+

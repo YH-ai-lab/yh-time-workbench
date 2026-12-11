@@ -6669,3 +6669,132 @@ body[data-twb-mini-popout="1"] .view-content {
   }
 }
 
+/* ==================== v1.6.0 月视图双栏 & 提示词/Skills 预览抽屉 ==================== */
+.twb-month-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(290px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.twb-month-split-main,
+.twb-month-split-side {
+  min-width: 0;
+}
+
+.twb-split-preview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+
+.twb-split-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.twb-skill-card.is-selected {
+  border-color: var(--twb-accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--twb-accent) 45%, transparent);
+}
+
+.twb-split-detail-pane {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 84px);
+  overflow-y: auto;
+}
+
+.twb-split-detail-empty {
+  padding: 24px 8px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.twb-split-detail-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--twb-border);
+}
+
+.twb-split-detail-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--twb-accent-text);
+  margin-bottom: 4px;
+}
+
+.twb-split-detail-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--twb-text);
+}
+
+.twb-split-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.twb-split-detail-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--twb-muted);
+}
+
+.twb-split-detail-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--twb-text);
+}
+
+.twb-split-detail-pre {
+  margin: 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--twb-bg);
+  border: 1px solid var(--twb-border);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--twb-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.twb-split-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.twb-root button.twb-split-detail-primary {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+}
+
+@media (max-width: 1120px) {
+  .twb-month-split,
+  .twb-split-preview-layout {
+    grid-template-columns: 1fr;
+  }
+  .twb-split-detail-pane {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .twb-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

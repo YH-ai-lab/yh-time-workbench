@@ -8674,4 +8674,156 @@ body[data-twb-mini-popout="1"] .view-content {
   }
 }
 
+/* ==================== v1.6.3 番茄真实图标 + 日工作台左侧勾选大圆圈 1:1 复刻 ==================== */
+
+/* 番茄完成进度：真实 🍅 图标取代旧色块 */
+.twb-pomo-beads {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.twb-pomo-bead {
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+  padding: 0;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--twb-dur-fast) var(--twb-ease),
+    opacity var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-pomo-bead.is-lit {
+  opacity: 1;
+  filter: none;
+}
+
+.twb-pomo-bead.is-empty {
+  opacity: 0.24;
+  filter: grayscale(0.85);
+}
+
+.twb-pomo-bead:hover {
+  transform: scale(1.14);
+}
+
+/* 待办最左侧 18px 圆形勾选圈（对齐 Stitch 截图：Q1 靛蓝环 / 常规灰环 / 完成绿勾） */
+.twb-root button.twb-task-circle-chk {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  margin: 0;
+  border-radius: 999px;
+  border: 2px solid var(--twb-border-strong);
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color var(--twb-dur-fast) var(--twb-ease),
+    background-color var(--twb-dur-fast) var(--twb-ease),
+    transform var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-root button.twb-task-circle-chk.is-q1:not(.is-done) {
+  border-color: var(--twb-accent);
+}
+
+.twb-root button.twb-task-circle-chk:hover:not(.is-done) {
+  border-color: var(--twb-accent);
+  background: var(--twb-accent-soft);
+  transform: scale(1.06);
+}
+
+.twb-root button.twb-task-circle-chk.is-done {
+  border-color: var(--twb-success);
+  background: var(--twb-success);
+  color: #090a0d;
+}
+
+.twb-task-list .twb-task-main {
+  gap: 9px;
+}
+
+/* 右端 24x24 ▶ 专注按钮对齐截图微靛蓝底色 */
+.twb-root button.twb-task-focus-sq {
+  background: color-mix(in srgb, var(--twb-accent-soft) 78%, var(--twb-surface-2));
+  color: var(--twb-accent-text);
+}
+
+.twb-root button.twb-task-focus-sq:hover,
+.twb-root button.twb-task-focus-sq.is-active {
+  background: var(--twb-accent-soft);
+  border-color: color-mix(in srgb, var(--twb-accent) 46%, transparent);
+}
+
+/* 子步骤极简缩进与「+ 添加子步骤」轻量按钮（对齐截图） */
+.twb-task-list .twb-subtask-drawer {
+  margin: 4px 0 2px 35px;
+  padding: 2px 0 4px 0;
+  border: none;
+  border-left: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.twb-task-list .twb-subtask-row {
+  padding: 3px 4px;
+  border-radius: 6px;
+}
+
+.twb-task-list .twb-subtask-idx {
+  color: var(--twb-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  min-width: 16px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.twb-task-list .twb-subtask-title {
+  font-size: 12.5px;
+  color: var(--twb-muted);
+}
+
+.twb-root button.twb-subtask-inline-add-trigger {
+  align-self: flex-start;
+  height: auto;
+  min-height: 0;
+  margin-top: 2px;
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--twb-faint);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.twb-root button.twb-subtask-inline-add-trigger:hover {
+  color: var(--twb-text);
+}
+
+
 

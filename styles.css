@@ -4272,45 +4272,117 @@ body[data-twb-mini-popout="1"] .view-content {
   }
 }
 
-/* ==================== 16. 非打断式全局撤销浮条 ==================== */
+/* ==================== 16. 非打断式全局撤销与路径浮条 ==================== */
 .twb-undo-region {
-  position: sticky;
-  bottom: 14px;
-  z-index: 30;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  width: min(620px, calc(100% - 32px));
+  z-index: 60;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   pointer-events: none;
-  margin-top: 8px;
+  margin: 0;
 }
 
 .twb-undo-toast {
   pointer-events: auto;
-  display: inline-flex;
+  width: 100%;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  max-width: min(440px, 92vw);
-  padding: 9px 13px;
-  border-radius: 11px;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
   background: var(--twb-surface);
-  border: 1px solid var(--twb-border-strong);
-  box-shadow: var(--twb-shadow-float);
+  border: 1.5px solid color-mix(in srgb, var(--twb-accent) 46%, var(--twb-border-strong));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.36);
   color: var(--twb-text);
-  font-size: 12.8px;
+  font-size: 14.5px;
+  line-height: 1.5;
   animation: twb-toast-in var(--twb-dur-normal) var(--twb-ease) both;
 }
 
+.twb-undo-text-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 .twb-undo-msg {
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--twb-text);
+  white-space: normal;
+  word-break: break-word;
+}
+
+.twb-undo-detail {
+  font-size: 12.8px;
+  line-height: 1.4;
+  color: var(--twb-accent-text);
+  background: var(--twb-accent-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  width: fit-content;
+  max-width: 100%;
+  word-break: break-all;
+  font-family: var(--font-monospace, ui-monospace, monospace);
 }
 
 .twb-undo-actions {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-shrink: 0;
+}
+
+.twb-root .twb-undo-actions button.twb-btn {
+  font-size: 13px;
+  padding: 6px 12px;
+  min-height: 30px;
+  height: auto;
+}
+
+.twb-root .twb-undo-actions button.twb-undo-close-btn {
+  padding: 4px 9px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--twb-muted);
+}
+
+/* 放大本插件调用 Obsidian 原生 Notice 的视觉尺寸 */
+.notice:has(.twb-notice-body) {
+  min-width: 300px;
+  max-width: min(480px, 90vw);
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.twb-notice-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.twb-notice-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.twb-notice-detail {
+  font-size: 12.8px;
+  line-height: 1.4;
+  opacity: 0.88;
+  word-break: break-all;
+  font-family: var(--font-monospace, ui-monospace, monospace);
 }
 
 @keyframes twb-toast-in {
@@ -5103,13 +5175,19 @@ body[data-twb-mini-popout="1"] .view-content {
   }
 
   .twb-undo-region {
-    justify-content: center;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 20px);
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   }
 
   .twb-undo-toast {
     width: 100%;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .twb-undo-actions {
+    margin-left: auto;
   }
 }
 

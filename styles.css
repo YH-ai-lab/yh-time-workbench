@@ -4088,17 +4088,43 @@ body[data-twb-mini-popout="1"] .view-content {
   flex-shrink: 0;
 }
 
-/* 顶部栏：可拖拽 + 大号 24h 本地钟表（流体字号、无秒、安静不闪烁） */
+/* 顶部三段式导航栏：左大号 24h 时间+日期 | 中专注/休息状态胶囊 | 右极简工具 */
 .twb-mini-topbar {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  padding: clamp(7px, 2.2cqh, 14px) clamp(10px, 2.4cqw, 18px);
+  padding: clamp(8px, 2.4cqh, 15px) clamp(12px, 2.6cqw, 20px);
   border-bottom: 1px solid var(--twb-border);
   cursor: grab;
   flex-shrink: 0;
   min-width: 0;
+  transition: background 240ms ease, border-color 240ms ease;
+}
+
+.twb-mini-cockpit.is-running .twb-mini-topbar {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--twb-accent) 13%, transparent),
+    transparent 100%
+  );
+}
+
+.twb-mini-cockpit.is-overtime .twb-mini-topbar {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--twb-warning) 16%, transparent),
+    transparent 100%
+  );
+}
+
+.twb-mini-cockpit.is-break .twb-mini-topbar {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--twb-success) 15%, transparent),
+    transparent 100%
+  );
 }
 
 .twb-mini-topbar:active {
@@ -4106,41 +4132,19 @@ body[data-twb-mini-popout="1"] .view-content {
 }
 
 .twb-mini-clock-cluster {
+  justify-self: start;
   display: flex;
-  align-items: center;
-  gap: clamp(7px, 1.6cqw, 12px);
+  align-items: baseline;
+  gap: clamp(7px, 1.5cqw, 12px);
   min-width: 0;
 }
 
-.twb-mini-live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--twb-faint);
-  flex-shrink: 0;
-}
-
-.twb-mini-cockpit.is-running .twb-mini-live-dot {
-  background: var(--twb-accent);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--twb-accent) 65%, transparent);
-}
-
-.twb-mini-cockpit.is-overtime .twb-mini-live-dot {
-  background: var(--twb-warning);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--twb-warning) 65%, transparent);
-}
-
-.twb-mini-cockpit.is-break.is-running .twb-mini-live-dot {
-  background: var(--twb-success);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--twb-success) 65%, transparent);
-}
-
 .twb-mini-real-time {
-  font-size: clamp(22px, min(5cqw, 7.2cqh), 38px);
-  font-weight: 750;
+  font-size: clamp(25px, min(5.4cqw, 8.2cqh), 42px);
+  font-weight: 780;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  line-height: 1;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
   color: var(--twb-text);
   display: inline-flex;
   align-items: baseline;
@@ -4149,69 +4153,98 @@ body[data-twb-mini-popout="1"] .view-content {
 
 .twb-mini-clock-colon {
   margin: 0 1px;
-  opacity: 0.72;
-}
-
-.twb-mini-date-col {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  opacity: 0.65;
 }
 
 .twb-mini-real-date {
-  font-size: clamp(10.5px, 1.9cqw, 13px);
-  font-weight: 600;
+  font-size: clamp(10.5px, 1.8cqw, 13px);
+  font-weight: 500;
   color: var(--twb-muted);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.twb-mini-real-phase {
-  font-size: clamp(9.5px, 1.7cqw, 11.5px);
-  color: var(--twb-faint);
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.twb-mini-topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.twb-mini-mode-seg {
-  display: inline-flex;
-  padding: 2px;
-  border-radius: 8px;
-  background: var(--twb-surface-2);
-  border: 1px solid var(--twb-border);
-}
-
-.twb-mini-root .twb-mini-mode-seg button {
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  color: var(--twb-muted) !important;
-  font-size: 11px;
-  padding: 3px 8px;
-  min-height: 0;
-  height: auto;
-  border-radius: 6px;
-  cursor: pointer;
-  white-space: nowrap;
+.twb-mini-state-pill {
+  justify-self: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  padding: clamp(4px, 1.1cqh, 6px) clamp(10px, 2cqw, 14px);
+  border-radius: 999px;
+  border: 1px solid var(--twb-border);
+  background: var(--twb-surface-2);
+  color: var(--twb-muted);
+  font-size: clamp(10.5px, 1.8cqw, 12.5px);
+  font-weight: 650;
+  letter-spacing: 0.02em;
   line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 
-.twb-mini-root .twb-mini-mode-seg button.is-active {
-  background: var(--twb-surface) !important;
-  color: var(--twb-text) !important;
-  font-weight: 600;
+.twb-mini-state-pill[data-state="focus"] {
+  background: color-mix(in srgb, var(--twb-accent) 16%, var(--twb-surface-2));
+  border-color: color-mix(in srgb, var(--twb-accent) 48%, transparent);
+  color: var(--twb-accent-text);
+}
+
+.twb-mini-state-pill[data-state="overtime"] {
+  background: color-mix(in srgb, var(--twb-warning) 18%, var(--twb-surface-2));
+  border-color: color-mix(in srgb, var(--twb-warning) 56%, transparent);
+  color: var(--twb-warning-text);
+}
+
+.twb-mini-state-pill[data-state="break"] {
+  background: color-mix(in srgb, var(--twb-success) 16%, var(--twb-surface-2));
+  border-color: color-mix(in srgb, var(--twb-success) 52%, transparent);
+  color: var(--twb-success-text);
+}
+
+.twb-mini-state-pill[data-state="paused"] {
+  background: var(--twb-surface-2);
+  border-color: var(--twb-border-strong);
+  color: var(--twb-text);
+}
+
+.twb-mini-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--twb-faint);
+  flex-shrink: 0;
+}
+
+.twb-mini-state-pill[data-state="focus"] .twb-mini-live-dot {
+  background: var(--twb-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--twb-accent) 75%, transparent);
+}
+
+.twb-mini-state-pill[data-state="overtime"] .twb-mini-live-dot {
+  background: var(--twb-warning);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--twb-warning) 80%, transparent);
+}
+
+.twb-mini-state-pill[data-state="break"] .twb-mini-live-dot {
+  background: var(--twb-success);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--twb-success) 75%, transparent);
+}
+
+.twb-mini-state-pill[data-state="paused"] .twb-mini-live-dot {
+  background: var(--twb-warning);
+  opacity: 0.65;
+}
+
+.twb-mini-topbar-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .twb-mini-root button.twb-mini-icon-btn {
@@ -4511,24 +4544,12 @@ body[data-twb-mini-popout="1"] .view-content {
 .twb-mini-bottle-body {
   position: relative;
   width: 100%;
-  max-width: 120px;
+  max-width: clamp(106px, 20cqw, 158px);
   flex: 1 1 0;
-  min-height: 86px;
-  border-radius: 16px 16px 22px 22px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--twb-surface) 18%, transparent),
-    color-mix(in srgb, var(--twb-surface) 66%, transparent)
-  );
-  border: 1.5px solid color-mix(in srgb, var(--twb-border-strong) 82%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  transition: border-color 280ms ease, box-shadow 280ms ease;
-}
-
-.twb-mini-bottle-body.is-goal-lit {
-  border-color: color-mix(in srgb, var(--twb-warning) 70%, transparent);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--twb-warning) 22%, transparent) inset;
+  min-height: 112px;
+  background: transparent;
+  border: none;
+  overflow: visible;
 }
 
 .twb-mini-jar-canvas {
@@ -4987,15 +5008,15 @@ body[data-twb-mini-popout="1"] .view-content {
   }
 }
 
-@container twb-mini (max-width: 490px) {
-  .twb-mini-date-col,
+@container twb-mini (max-width: 515px) {
+  .twb-mini-real-date,
   .twb-mini-jar-unit,
   .twb-mini-streak-pill,
   .twb-mini-focus-meta {
     display: none;
   }
   .twb-mini-body {
-    grid-template-columns: minmax(126px, 32%) minmax(74px, 20%) minmax(0, 1fr);
+    grid-template-columns: minmax(126px, 32%) minmax(76px, 20%) minmax(0, 1fr);
   }
   .twb-mini-col-left,
   .twb-mini-col-jar,
@@ -10909,4 +10930,132 @@ body[data-twb-mini-popout="1"] .view-content {
   width: 100%;
   min-height: 58px;
   font-size: 12.5px;
+}
+
+/* === Month / Year Period Memo Sediment Card (周期认知沉淀与感悟) === */
+.twb-period-memo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.twb-period-memo-head {
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.twb-period-memo-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.twb-period-memo-head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.twb-period-memo-empty {
+  font-size: 12.5px;
+  padding: 2px 0;
+}
+
+.twb-period-memo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.twb-root .twb-period-memo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid var(--twb-border);
+  border-radius: 999px;
+  background: var(--twb-surface-2);
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--twb-text);
+  cursor: pointer;
+  transition: border-color var(--twb-dur-fast) var(--twb-ease), background-color var(--twb-dur-fast) var(--twb-ease);
+}
+
+.twb-root .twb-period-memo-pill.is-archived,
+.twb-root .twb-period-memo-pill.is-thought {
+  border-color: color-mix(in srgb, var(--twb-accent) 32%, var(--twb-border));
+}
+
+.twb-root .twb-period-memo-pill.is-archived:hover,
+.twb-root .twb-period-memo-pill.is-thought:hover,
+.twb-root .twb-period-memo-pill.is-pending:hover {
+  background: var(--twb-surface);
+  border-color: var(--twb-accent);
+  color: var(--twb-accent);
+}
+
+.twb-root .twb-period-memo-pill.is-static {
+  cursor: default;
+  color: var(--twb-muted);
+}
+
+.twb-root .twb-period-memo-pill.is-pending {
+  color: var(--twb-muted);
+  border-style: dashed;
+}
+
+.twb-period-memo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--twb-border);
+}
+
+.twb-period-memo-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--twb-surface-2);
+}
+
+.twb-period-memo-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.twb-root button.twb-period-memo-date {
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--twb-muted);
+  cursor: pointer;
+}
+
+.twb-root button.twb-period-memo-date:hover {
+  color: var(--twb-accent);
+}
+
+.twb-period-memo-pending-tag {
+  font-size: 11px;
+  color: var(--twb-muted);
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px dashed var(--twb-border);
+}
+
+.twb-period-memo-row-body {
+  font-size: 12.5px;
+  color: var(--twb-text);
+  line-height: 1.5;
 }

@@ -4422,6 +4422,10 @@ body[data-twb-mini-popout="1"] .view-content {
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .twb-mini-root button.twb-mini-preset-chip.is-active {
@@ -4455,6 +4459,10 @@ body[data-twb-mini-popout="1"] .view-content {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .twb-mini-root[data-twb-theme="night"] button.twb-mini-primary-btn {
@@ -4476,6 +4484,10 @@ body[data-twb-mini-popout="1"] .view-content {
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .twb-mini-root button.twb-mini-ghost-btn.is-hidden {
@@ -4547,6 +4559,10 @@ body[data-twb-mini-popout="1"] .view-content {
   cursor: pointer;
   flex-shrink: 0;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .twb-mini-root button.twb-mini-complete-chip {
@@ -4895,6 +4911,10 @@ body[data-twb-mini-popout="1"] .view-content {
   cursor: pointer;
   flex-shrink: 0;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .twb-mini-root button.twb-mini-cap-send:hover {

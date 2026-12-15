@@ -7613,6 +7613,12 @@ body[data-twb-mini-popout="1"] .view-content {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--twb-accent) 22%, transparent);
 }
 
+.twb-wk-board-standalone .twb-wk-day-card.is-drop-target {
+  border-color: var(--twb-accent);
+  background: color-mix(in srgb, var(--twb-accent-soft) 55%, var(--twb-surface));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--twb-accent) 32%, transparent);
+}
+
 .twb-wk-day-top {
   display: flex;
   flex-direction: column;
@@ -7690,6 +7696,18 @@ body[data-twb-mini-popout="1"] .view-content {
 
 .twb-wk-board-standalone .twb-wk-day-item:hover {
   border-color: var(--twb-border-strong);
+}
+
+.twb-wk-board-standalone .twb-wk-day-item[draggable="true"] {
+  cursor: grab;
+}
+
+.twb-wk-board-standalone .twb-wk-day-item[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.twb-wk-board-standalone .twb-wk-day-item.is-dragging {
+  opacity: 0.45;
 }
 
 .twb-wk-board-standalone .twb-wk-day-item.is-done {

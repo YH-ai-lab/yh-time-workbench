@@ -10586,3 +10586,266 @@ body[data-twb-mini-popout="1"] .view-content {
 
 
 
+
+/* === Memo Triage & Batch Cluster Modals (智能分诊台) === */
+.twb-root button.twb-memo-settled-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--twb-border);
+  border-radius: 999px;
+  background: var(--twb-surface-2);
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--twb-muted);
+  cursor: pointer;
+}
+
+.twb-root button.twb-memo-settled-pill.is-archived,
+.twb-root button.twb-memo-settled-pill.is-thought {
+  color: var(--twb-accent);
+  border-color: color-mix(in srgb, var(--twb-accent) 32%, var(--twb-border));
+}
+
+.twb-root button.twb-memo-settled-pill:hover {
+  background: var(--twb-surface);
+  color: var(--twb-text);
+}
+
+.twb-triage-empty-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.twb-triage-modal {
+  width: min(640px, 92vw);
+  max-width: 92vw;
+}
+
+.twb-batch-cluster-modal {
+  width: min(760px, 94vw);
+  max-width: 94vw;
+}
+
+.twb-triage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.twb-triage-ai-banner {
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--twb-accent) 10%, var(--twb-surface-2));
+  border: 1px solid color-mix(in srgb, var(--twb-accent) 26%, var(--twb-border));
+  font-size: 12.5px;
+  color: var(--twb-text);
+  line-height: 1.5;
+}
+
+.twb-triage-mode-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.twb-triage-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.twb-triage-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--twb-muted);
+}
+
+.twb-triage-hint {
+  font-size: 11.5px;
+  color: var(--twb-muted);
+  word-break: break-all;
+}
+
+.twb-triage-search {
+  width: 100%;
+}
+
+.twb-triage-note-list {
+  max-height: 170px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--twb-border);
+  border-radius: 9px;
+  background: var(--twb-surface-2);
+}
+
+.twb-triage-modal button.twb-triage-note-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--twb-text);
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.twb-triage-modal button.twb-triage-note-opt:hover {
+  background: var(--twb-surface);
+}
+
+.twb-triage-modal button.twb-triage-note-opt.is-selected {
+  background: var(--twb-surface);
+  border-color: var(--twb-accent);
+  font-weight: 600;
+}
+
+.twb-triage-note-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-triage-note-folder {
+  font-size: 11px;
+  color: var(--twb-muted);
+  flex-shrink: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twb-triage-new-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.twb-triage-field-grow {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.twb-triage-field-type {
+  flex: 0 0 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.twb-triage-ta {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+}
+
+.twb-triage-empty {
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.twb-batch-cluster-list {
+  max-height: 54vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+
+.twb-batch-cluster-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 12px;
+  border: 1px solid var(--twb-border);
+  border-radius: 10px;
+  background: var(--twb-surface);
+}
+
+.twb-batch-cluster-card.is-unchecked {
+  opacity: 0.52;
+}
+
+.twb-batch-cluster-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.twb-batch-cluster-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--twb-text);
+  flex: 1 1 auto;
+}
+
+.twb-batch-act-select {
+  font-size: 12px;
+  padding: 3px 8px;
+}
+
+.twb-batch-reason {
+  font-size: 11.5px;
+  color: var(--twb-muted);
+}
+
+.twb-batch-target-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.twb-batch-target-lbl {
+  font-size: 12px;
+  color: var(--twb-muted);
+  flex-shrink: 0;
+}
+
+.twb-batch-note-select,
+.twb-batch-sec-input {
+  flex: 1 1 220px;
+  font-size: 12px;
+}
+
+.twb-batch-src-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--twb-surface-2);
+}
+
+.twb-batch-src-item {
+  font-size: 11.5px;
+  color: var(--twb-muted);
+  line-height: 1.45;
+}
+
+.twb-batch-distilled-ta {
+  width: 100%;
+  min-height: 58px;
+  font-size: 12.5px;
+}
